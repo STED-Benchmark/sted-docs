@@ -40,8 +40,9 @@ Some checks set a ceiling on the final grade:
 dig +short TXT example.com | grep -i "v=spf1"
 ```
 
-**Pass:** one record, ending `-all`, with 10 or fewer DNS lookups.
-**Warning:** `~all`, or over the lookup limit.
+**Pass:** exactly one record, ending `-all`.
+**Warning:** ends `~all`, `+all` or `?all`, is a redirect, or exceeds the
+lookup limit.
 **Fail:** no record, or more than one. *Ceiling: grade cannot exceed C.*
 
 ### Email signature (DKIM) — 10 · RFC 6376
@@ -50,9 +51,9 @@ dig +short TXT example.com | grep -i "v=spf1"
 dig +short TXT <selector>._domainkey.example.com
 ```
 
-**Pass:** a `v=DKIM1` record with a key of at least 2048 bits.
-**Warning:** a 1024-bit key.
-**Fail:** no record.
+**Pass:** at least one of the six common selectors publishes a key.
+**Warning:** no key on any of the six common selectors.
+**Fail:** never — the selector is chosen by the provider.
 
 ### DMARC policy — 14 · RFC 7489 §6.3 (RFC 9989)
 
@@ -60,7 +61,7 @@ dig +short TXT <selector>._domainkey.example.com
 dig +short TXT _dmarc.example.com
 ```
 
-**Pass:** `p=reject` with a `rua=` reporting address.
+**Pass:** `p=reject`.
 **Warning:** `p=quarantine`.
 **Fail:** no DMARC record, or `p=none`. *Ceiling: grade cannot exceed B.*
 
@@ -70,8 +71,9 @@ dig +short TXT _dmarc.example.com
 dig +short MX example.com
 ```
 
-**Pass:** one or more MX records pointing at hosts that resolve.
-**Fail:** no MX record, or a target that does not resolve.
+**Pass:** one or more MX records.
+**Warning:** no MX records — the domain cannot receive email.
+**Fail:** never.
 
 ## 2. Domain integrity — 20%
 
@@ -81,9 +83,9 @@ dig +short MX example.com
 dig +short NS example.com
 ```
 
-**Pass:** at least two name servers.
-**Warning:** one name server.
-**Fail:** no NS records.
+**Pass:** two or more nameservers.
+**Warning:** only one nameserver.
+**Fail:** none found.
 
 ### DNSSEC — 12 · RFC 4033–4035
 
@@ -92,8 +94,9 @@ dig +dnssec example.com | grep -E "RRSIG|ad"
 dig +short DS example.com
 ```
 
-**Pass:** the zone is signed and a DS record is published at the parent.
-**Fail:** unsigned.
+**Pass:** a DS record is present.
+**Warning:** no DS record.
+**Fail:** never.
 
 ## 3. Transport — 40%
 
@@ -103,8 +106,9 @@ dig +short DS example.com
 curl -sI https://example.com | head -1
 ```
 
-**Pass:** a valid certificate and HTTPS serving.
-**Fail:** no HTTPS. *Ceiling: grade cannot exceed D.*
+**Pass:** HTTP 200–399.
+**Warning:** HTTP 400–499.
+**Fail:** no answer, or HTTP 5xx. *Ceiling: grade cannot exceed D.*
 
 ### Strict-Transport-Security — 8 · RFC 6797
 
@@ -112,9 +116,9 @@ curl -sI https://example.com | head -1
 curl -sI https://example.com | grep -i strict-transport-security
 ```
 
-**Pass:** `max-age=31536000` or greater, with `includeSubDomains`.
-**Warning:** present but below that.
-**Fail:** no header.
+**Pass:** present with a max-age of at least one year.
+**Warning:** present with a shorter max-age.
+**Fail:** absent.
 
 ### Content-Security-Policy — 8 · W3C CSP Level 3
 
@@ -122,8 +126,9 @@ curl -sI https://example.com | grep -i strict-transport-security
 curl -sI https://example.com | grep -i content-security-policy
 ```
 
-**Pass:** a Content-Security-Policy header is present.
-**Fail:** no header.
+**Pass:** present and does not contain `'unsafe-inline'` or `'unsafe-eval'`.
+**Warning:** present but contains `'unsafe-inline'` or `'unsafe-eval'`.
+**Fail:** absent.
 
 ### Clickjacking protection — 3 · OWASP Secure Headers
 
@@ -133,7 +138,7 @@ curl -sI https://example.com | grep -iE "x-frame-options|content-security-policy
 
 **Pass:** `X-Frame-Options: DENY` or `SAMEORIGIN`, or a CSP `frame-ancestors`
 directive.
-**Fail:** neither.
+**Fail:** neither present.
 
 ### MIME-type sniffing protection — 2 · OWASP Secure Headers
 
@@ -142,7 +147,7 @@ curl -sI https://example.com | grep -i x-content-type-options
 ```
 
 **Pass:** `X-Content-Type-Options: nosniff`.
-**Fail:** no header.
+**Fail:** absent or different.
 
 ### Referrer-Policy — 2 · W3C Referrer Policy
 
@@ -150,8 +155,8 @@ curl -sI https://example.com | grep -i x-content-type-options
 curl -sI https://example.com | grep -i referrer-policy
 ```
 
-**Pass:** a Referrer-Policy header is set.
-**Fail:** no header.
+**Pass:** present.
+**Fail:** absent.
 
 ### Permissions-Policy — 3 · W3C Permissions Policy
 
@@ -159,8 +164,8 @@ curl -sI https://example.com | grep -i referrer-policy
 curl -sI https://example.com | grep -i permissions-policy
 ```
 
-**Pass:** a Permissions-Policy header is set.
-**Fail:** no header.
+**Pass:** present.
+**Fail:** absent.
 
 ## Accessibility — reported, not graded
 

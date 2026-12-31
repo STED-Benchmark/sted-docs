@@ -29,4 +29,4 @@ Send X-Frame-Options: DENY (or SAMEORIGIN if you must be framed by your own page
 
 ---
 
-[All checks in st-2026.12](/criteria/st-2026.12/) · [Criteria overview](/criteria/)
+[All checks in st-202701](/criteria/st-202701/) · [Criteria overview](/criteria/)

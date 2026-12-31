@@ -1,11 +1,11 @@
 ---
 title: "Domain servers"
-description: "RFC 1035 §2.2 — weight 10"
+description: "RFC 1035 §2.2 — weight 8"
 sidebar:
   order: 5
 ---
 
-`ns` · Domain integrity pillar · weight **10**
+`ns` · Domain integrity pillar · weight **8**
 
 ## Standard
 
@@ -33,4 +33,4 @@ Use the nameservers your DNS provider assigns — most providers give two. A sin
 
 ---
 
-[All checks in st-2026.12](/criteria/st-2026.12/) · [Criteria overview](/criteria/)
+[All checks in st-202701](/criteria/st-202701/) · [Criteria overview](/criteria/)

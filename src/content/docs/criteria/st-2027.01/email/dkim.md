@@ -33,4 +33,4 @@ Your mail provider shows the DKIM record(s) to copy into DNS. Providers use thei
 
 ---
 
-[All checks in st-2026.12](/criteria/st-2026.12/) · [Criteria overview](/criteria/)
+[All checks in st-202701](/criteria/st-202701/) · [Criteria overview](/criteria/)

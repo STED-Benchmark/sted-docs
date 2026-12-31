@@ -33,4 +33,4 @@ Send a Content-Security-Policy header restricting scripts to your own origin. It
 
 ---
 
-[All checks in st-2026.12](/criteria/st-2026.12/) · [Criteria overview](/criteria/)
+[All checks in st-202701](/criteria/st-202701/) · [Criteria overview](/criteria/)

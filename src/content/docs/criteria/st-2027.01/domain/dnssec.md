@@ -1,11 +1,11 @@
 ---
 title: "DNSSEC"
-description: "RFC 4033–4035 — weight 6"
+description: "RFC 4033–4035 — weight 12"
 sidebar:
   order: 6
 ---
 
-`dnssec` · Domain integrity pillar · weight **6**
+`dnssec` · Domain integrity pillar · weight **12**
 
 ## Standard
 
@@ -33,4 +33,4 @@ Turn DNSSEC on at your DNS provider, then add the DS record it shows at your reg
 
 ---
 
-[All checks in st-2026.12](/criteria/st-2026.12/) · [Criteria overview](/criteria/)
+[All checks in st-202701](/criteria/st-202701/) · [Criteria overview](/criteria/)

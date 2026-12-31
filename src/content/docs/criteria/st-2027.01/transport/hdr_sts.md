@@ -33,4 +33,4 @@ Send Strict-Transport-Security: max-age=31536000. Only add includeSubDomains onc
 
 ---
 
-[All checks in st-2026.12](/criteria/st-2026.12/) · [Criteria overview](/criteria/)
+[All checks in st-202701](/criteria/st-202701/) · [Criteria overview](/criteria/)

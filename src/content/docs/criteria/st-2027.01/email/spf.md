@@ -17,11 +17,11 @@ TXT record on <domain> starting v=spf1
 
 ## What passes
 
-exactly one record, ends in -all or ~all
+exactly one record, ends in -all
 
 ## What is a warning
 
-ends in +all or ?all, or is a redirect
+ends in ~all, +all or ?all, is a redirect, or exceeds the lookup limit
 
 ## What fails
 
@@ -37,4 +37,4 @@ Publish one TXT record beginning v=spf1 listing every service you send email fro
 
 ---
 
-[All checks in st-2026.12](/criteria/st-2026.12/) · [Criteria overview](/criteria/)
+[All checks in st-202701](/criteria/st-202701/) · [Criteria overview](/criteria/)

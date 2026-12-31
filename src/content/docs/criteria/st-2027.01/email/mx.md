@@ -33,4 +33,4 @@ Add the MX records your mail provider lists. If the domain deliberately does not
 
 ---
 
-[All checks in st-2026.12](/criteria/st-2026.12/) · [Criteria overview](/criteria/)
+[All checks in st-202701](/criteria/st-202701/) · [Criteria overview](/criteria/)

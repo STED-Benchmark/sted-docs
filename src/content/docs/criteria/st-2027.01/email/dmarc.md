@@ -17,24 +17,24 @@ TXT record at _dmarc.<domain> starting v=DMARC1
 
 ## What passes
 
-policy is p=quarantine or p=reject
+policy is p=reject
 
 ## What is a warning
 
-policy is p=none, or no record
+policy is p=quarantine
 
 ## What fails
 
-never
+no record, or policy is p=none
 
 ## Limits the grade
 
-warn sets a ceiling of **B**. A ceiling applies however good the other checks are.
+fail sets a ceiling of **B**. A ceiling applies however good the other checks are.
 
 ## What the report tells you to change
 
-Publish TXT at _dmarc.<domain>: v=DMARC1; p=none; rua=mailto:you@yourdomain.com — then, once the reports show your own mail passing, change p=none to p=quarantine.
+Publish TXT at _dmarc.<domain>: v=DMARC1; p=quarantine; rua=mailto:you@yourdomain.com — then, once the reports show your own mail passing, tighten p=quarantine to p=reject. A monitoring-only p=none policy scores nothing here.
 
 ---
 
-[All checks in st-2026.12](/criteria/st-2026.12/) · [Criteria overview](/criteria/)
+[All checks in st-202701](/criteria/st-202701/) · [Criteria overview](/criteria/)
