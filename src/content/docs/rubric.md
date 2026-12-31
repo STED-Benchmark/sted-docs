@@ -61,8 +61,8 @@ dig +short TXT _dmarc.example.com
 ```
 
 **Pass:** `p=reject` with a `rua=` reporting address.
-**Warning:** `p=quarantine`, or `p=none`.
-**Fail:** no DMARC record. *Ceiling: grade cannot exceed B.*
+**Warning:** `p=quarantine`.
+**Fail:** no DMARC record, or `p=none`. *Ceiling: grade cannot exceed B.*
 
 ### Receiving email — 4 · RFC 5321 §5
 

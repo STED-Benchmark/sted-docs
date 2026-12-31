@@ -26,7 +26,7 @@ no HTTPS has not secured anything.
 
 ## The three categories
 
-| Category | Ceiling | Checks |
+| Category | Weight | Checks |
 |---|---|---|
 | Email authenticity | 40 | SPF, DKIM, DMARC, receiving email |
 | Domain integrity | 20 | Domain servers, DNSSEC |
@@ -40,8 +40,9 @@ is only as secure as its weakest one.
 ## How scoring works
 
 - Every check is worth a fixed number of points, summing to 100.
-- Partial credit is defined per check. `~all` scores 10 of 15 on SPF; `p=none`
-  scores 0 on DMARC because a monitoring-only policy protects nobody.
+- Partial credit is defined per check. `~all` is a warning on SPF, so it scores
+  7.2 of 12; `p=none` scores 0 on DMARC because a monitoring-only policy
+  protects nobody.
 - Category ceilings stop a strong category from masking a weak one.
 - A domain scoring 100 meets STED st-202612. Below 60 is not safe to publish.
 

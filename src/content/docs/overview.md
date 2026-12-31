@@ -1,28 +1,66 @@
 ---
 title: Overview
-description: What STED measures, who runs it, and what a grade means.
+description: What STED measures, how a grade is worked out, and what it does not tell you.
 ---
 
 STED grades how well a domain's public records are set up — the ones that decide
 whether your email can be trusted and whether your website answers securely.
 
-It looks at three things:
+The current ruleset is **st-202612**, published 27 December 2026.
 
-- **Email authenticity** (40%) — SPF, DKIM, DMARC, and whether the domain can receive mail.
-- **Domain integrity** (20%) — nameservers and DNSSEC.
-- **Transport** (40%) — HTTPS, and the security headers the site sends.
+## What it measures
 
-The result is a letter grade from A+ to F, a score out of 100, and the evidence behind every
-finding: the DNS query, the resolver, and the time it was asked.
+Three pillars, weighted by dependency:
+
+| Pillar | Weight | Checks |
+| --- | --- | --- |
+| Email authenticity | 40% | SPF, DKIM, DMARC, receiving email |
+| Domain integrity | 20% | Domain servers, DNSSEC |
+| Transport | 40% | HTTPS, HSTS, CSP, clickjacking, MIME sniffing, Referrer-Policy, Permissions-Policy |
+
+## What a grade means
+
+Each pillar starts at 100. A failing check deducts its full weight, a warning
+deducts 40% of its weight, and a check that could not be verified deducts 25%.
+The pillars are then combined by their weight into a score out of 100.
+
+| Grade | Score |
+| --- | --- |
+| A+ | 95 and above |
+| A | 90–94 |
+| B | 80–89 |
+| C | 70–79 |
+| D | 60–69 |
+| F | below 60 |
+
+Three checks set a ceiling on the final grade, so a good result elsewhere cannot
+offset them:
+
+- no SPF record, or more than one — the grade cannot exceed **C**
+- no DMARC record, or DMARC at `p=none` — the grade cannot exceed **B**
+- the website does not answer over HTTPS — the grade cannot exceed **D**
+
+Every finding carries its evidence: the DNS query, the resolver, and the time it
+was asked.
 
 ## What a grade is not
 
-It is a check of public records at one moment. It is not a security audit, not a penetration
-test, and not a guarantee. A domain can score A here and still be insecure in ways this tool
-cannot see.
+It is a check of public records at one moment. It is not a security audit, not a
+penetration test, and not a guarantee. A domain can score 100 and still be
+compromised.
+
+STED does not measure reputation or blocklist status, the content of the mail you
+send, application-layer vulnerabilities, Certificate Transparency monitoring, or
+registrar and registration security. The rubric measures configuration, not
+behaviour.
+
+Accessibility is reported separately and carries no weight: eight of the 87 WCAG
+2.2 Level AA success criteria can be checked automatically, and the result is not
+a conformance statement.
 
 ## Where the rules live
 
-Every check, its standard and its weight is published in [Criteria](/criteria/), and the
-limits of the method are in [Methodology](/methodology/). A grade can be recomputed by hand
-from those two pages.
+Every check, its standard and its weight is published in [Criteria](/criteria/),
+the reasoning behind the weights and the limits of the method are in
+[Methodology](/methodology/), and the command to verify each check is in the
+[Rubric](/rubric/). A grade can be recomputed by hand from those pages.

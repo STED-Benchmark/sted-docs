@@ -44,7 +44,7 @@ offset them:
 | --- | --- | --- | --- |
 | Sender permission list (SPF) | RFC 7208 §3.1 | 12 | fail → C |
 | Email signature (DKIM) | RFC 6376 | 10 | — |
-| DMARC policy | RFC 7489 §6.3 (RFC 9989) | 14 | warn → B |
+| DMARC policy | RFC 7489 §6.3 (RFC 9989) | 14 | fail → B |
 | Receiving email | RFC 5321 §5 | 4 | — |
 
 ## Domain integrity — 20%
