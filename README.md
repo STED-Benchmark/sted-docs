@@ -160,10 +160,27 @@ and indexes every built HTML page. No configuration is required.
 4. Open a pull request against `main` and review the preview.
 5. Merge to `main` to publish to production.
 
-Corrections to published criteria should also be noted on the
-[corrections](https://docs.stedbenchmark.com/corrections/) page.
+If the change is a correction to a published version, see
+[Reporting corrections](#reporting-corrections).
+
 
 ---
+
+## Reporting corrections
+
+Corrections to a published version are never made in place — a new version is
+issued. Report an error by emailing **corrections@stedbenchmark.com** with:
+
+1. The version — e.g. `st-2027.01`
+2. The check or section
+3. What it currently says, and what it should say
+4. The source that supports it — an RFC section, a NIST publication, or a
+   command output
+
+The full process is on the
+[Corrections](https://docs.stedbenchmark.com/corrections/) page. GitHub issues
+are not the channel for corrections.
+
 
 ## Cutting a new criteria version
 
