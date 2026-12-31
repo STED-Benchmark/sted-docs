@@ -13,6 +13,7 @@ export default defineConfig({
 { label: "Overview", slug: "overview" },
 { label: "Criteria", slug: "criteria" },
 { label: "st-2027.01", items: [{ autogenerate: { directory: "criteria/st-2027.01" } }] },
+{ label: "st-2026.12", items: [{ autogenerate: { directory: "criteria/st-2026.12" } }] },
 { label: "Rubric", slug: "rubric" },
 { label: "Methodology", slug: "methodology" },
 { label: "Changelog", slug: "changelog" },
