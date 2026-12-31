@@ -1,34 +1,105 @@
 ---
 title: Methodology
-description: What is measured, how, and what is deliberately left out.
+description: How STED st-202612 is built — why weight follows dependency, and the frameworks it draws on.
 ---
 
-## What is looked at
+STED st-202612 is a rubric, not a scanner. This page explains how it is
+constructed: where the weights come from, which frameworks it draws on, and
+what it deliberately does not measure.
 
-Only records that are already public: DNS entries for the domain, its mail servers and the
-email authentication records, plus one HTTPS request to the website to read its status and
-response headers. For the accessibility line, the HTML of that same response is read.
+## The dependency principle
 
-## How
+Weight follows dependency. If a control is a prerequisite for another, it
+carries more — because failing it makes everything downstream meaningless.
 
-- DNS is queried over HTTPS using Cloudflare's resolver (`cloudflare-dns.com`).
-- Each DNS lookup has a 5-second timeout; the website request has 8 seconds.
-- Every finding carries the query, the resolver and the time it was made.
-- The same domain scanned at the same moment gives the same fingerprint.
+Three examples:
 
-## What is not done
+- **HTTPS before HSTS.** HSTS tells browsers to refuse plaintext. Without HTTPS
+  there is nothing to refuse to.
+- **SPF and DKIM before DMARC.** DMARC is a policy about what receivers do when
+  alignment fails. Without SPF or DKIM there is no alignment to evaluate.
+- **DNSSEC underneath everything.** Every other check on the rubric is a DNS
+  answer. DNSSEC is what stops those answers being forged in transit.
 
-- No login, no account, no change to any record.
-- No port scanning, no vulnerability probing, no attempt to get in.
-- Nothing that is not published — no email content, traffic or visitor data.
-- TLS version, cipher and certificate details are **not** graded. That needs a TLS handshake
-  this tool does not make. Use Qualys SSL Labs for that.
-- JavaScript is not executed, so anything rendered in the browser is invisible here.
-- Accessibility is the automated subset only: 8 of 87 WCAG 2.2 AA criteria. It cannot judge
-  colour contrast, focus order, keyboard traps, or whether text is meaningful.
+This is why the weights are not equal. A domain with a perfect DMARC record and
+no HTTPS has not secured anything.
 
-## Privacy
+## The three categories
 
-A scan stores nothing. If you choose to save a report, the findings are kept for 90 days
-under a random id so the report can be verified later — no address, no cookie, no account.
-Badges exist only where someone asked for one.
+| Category | Ceiling | Checks |
+|---|---|---|
+| Email authenticity | 40 | SPF, DKIM, DMARC |
+| Domain integrity | 20 | DNSSEC, CAA |
+| Transport | 40 | HTTPS, HSTS, MTA-STS, TLS-RPT, security headers |
+
+Each category has a ceiling. A perfect email score cannot make up for a missing
+transport policy — the categories measure different failure modes, and a domain
+is only as secure as its weakest one.
+
+## How scoring works
+
+- Every check is worth a fixed number of points, summing to 100.
+- Partial credit is defined per check. `~all` scores 10 of 15 on SPF; `p=none`
+  scores 0 on DMARC because a monitoring-only policy protects nobody.
+- Category ceilings stop a strong category from masking a weak one.
+- A domain scoring 100 meets STED st-202612. Below 60 is not safe to publish.
+
+The full rubric, with the command to verify each check, is on the
+[Rubric](/rubric/) page.
+
+## The frameworks
+
+STED does not invent requirements. Every check is judged against a published
+standard, and the rubric cites the standard next to the check.
+
+| Check | Standard |
+|---|---|
+| SPF | RFC 7208 |
+| DKIM | RFC 6376 |
+| DMARC | RFC 7489 |
+| DNSSEC | RFC 4033–4035 · NIST SP 800-81-2 |
+| CAA | RFC 8659 |
+| HTTPS | RFC 8446 · CA/Browser Forum Baseline Requirements |
+| HSTS | RFC 6797 |
+| MTA-STS | RFC 8461 |
+| TLS-RPT | RFC 8460 |
+| Security headers | OWASP Secure Headers Project · RFC 7034 · W3C CSP Level 3 |
+
+Four documents frame the rubric as a whole:
+
+- **NIST SP 800-177 Rev. 1 — Trustworthy Email.** The framing for the email
+  authenticity category: SPF, DKIM and DMARC treated as one system rather than
+  three separate records.
+- **CA/Browser Forum Baseline Requirements.** The certificate issuance rules
+  behind HTTPS and CAA — what a CA must verify before issuing.
+- **NIST SP 800-81-2 — Secure DNS Deployment Guide.** The guidance behind the
+  DNSSEC check.
+- **Google's Email Sender Guidelines.** The practical reason SPF, DKIM and
+  DMARC stopped being optional: bulk senders are now required to publish all
+  three.
+
+## What is not measured
+
+A benchmark is defined as much by what it excludes as by what it includes.
+
+- **Reputation and blocklists.** Whether your domain is currently listed is a
+  live state, not a configuration.
+- **Mail content and phishing.** STED grades the domain, not the messages sent
+  from it.
+- **Application-layer vulnerabilities.** No scanning of the site itself.
+- **Certificate Transparency monitoring.** Whether a certificate was issued for
+  your domain is a separate concern from whether you restricted issuance.
+- **Registrar and registration security.** Registrar lock, WHOIS accuracy and
+  transfer protection are out of scope.
+
+A domain can score 100 and still be compromised. The rubric measures
+configuration, not behaviour.
+
+## Versioning
+
+The version string — `st-202612` — is part of the URL and is never reused.
+Superseded versions stay published at their permanent URL so that a citation
+always resolves to the rules that were in force when it was written.
+
+See the [Changelog](/changelog/) for what changed between versions and
+[Criteria](/criteria/) for the full rule definitions.
