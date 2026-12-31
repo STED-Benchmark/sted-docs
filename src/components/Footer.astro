@@ -7,13 +7,19 @@ const year = new Date().getFullYear();
 <Default {...Astro.props} />
 
 <footer class="sted-footer">
-    <p>© {year} STED Benchmark · published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-
+  <p>
+    © {year} STED Benchmark · published under{' '}
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+  </p>
   <nav aria-label="Site links">
     <a href="https://github.com/STED-Benchmark/sted-docs">Source on GitHub</a>
     <a href="/corrections/">Report a correction</a>
     <a href="mailto:corrections@stedbenchmark.com">corrections@stedbenchmark.com</a>
   </nav>
+  <p class="sted-disclaimer">
+    STED Benchmark is an independent project and is not affiliated with, or
+    endorsed by, STED microscopy or any organisation working on it.
+  </p>
 </footer>
 
 <style>
@@ -41,5 +47,10 @@ const year = new Date().getFullYear();
   }
   .sted-footer a:hover {
     color: var(--sl-color-text-accent);
+  }
+  .sted-disclaimer {
+    flex-basis: 100%;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-4);
   }
 </style>
