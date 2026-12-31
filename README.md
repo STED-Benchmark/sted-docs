@@ -210,7 +210,14 @@ page edits — run the script only when the rules themselves change.
 
 ## License
 
-<!-- Add the license that applies to this repository. -->
+- **Code** — `scripts/`, `astro.config.mjs` and other build configuration:
+  [MIT](LICENSE)
+- **Content** — the STED criteria, rubric, methodology and documentation under
+  `src/content/docs/`: [CC BY 4.0](LICENSE-CONTENT)
+
+If you quote or reproduce the criteria, credit STED Benchmark and link to
+https://stedbenchmark.com.
+
 
 ## Contact
 
