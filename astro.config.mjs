@@ -12,10 +12,7 @@ export default defineConfig({
     sidebar: [
 { label: "Overview", slug: "overview" },
 { label: "Criteria", slug: "criteria" },
-{
-  label: "st-2026.12",
-  items: [{ autogenerate: { directory: "criteria/st-2026.12" } }],
-},
+{ label: "st-202612", items: [{ autogenerate: { directory: "criteria/st-202612" } }] },
 { label: "Rubric", slug: "rubric" },
 { label: "Methodology", slug: "methodology" },
 { label: "Changelog", slug: "changelog" },
