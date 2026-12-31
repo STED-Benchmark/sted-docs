@@ -28,9 +28,10 @@ no HTTPS has not secured anything.
 
 | Category | Ceiling | Checks |
 |---|---|---|
-| Email authenticity | 40 | SPF, DKIM, DMARC |
-| Domain integrity | 20 | DNSSEC, CAA |
-| Transport | 40 | HTTPS, HSTS, MTA-STS, TLS-RPT, security headers |
+| Email authenticity | 40 | SPF, DKIM, DMARC, receiving email |
+| Domain integrity | 20 | Domain servers, DNSSEC |
+| Transport | 40 | HTTPS, HSTS, CSP, clickjacking, MIME sniffing, Referrer-Policy, Permissions-Policy |
+
 
 Each category has a ceiling. A perfect email score cannot make up for a missing
 transport policy — the categories measure different failure modes, and a domain
