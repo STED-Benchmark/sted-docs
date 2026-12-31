@@ -34,29 +34,29 @@ Each pillar starts at 100. A failing check deducts its full weight, a warning 40
 
 | Check | Standard | Weight | Ceiling |
 | --- | --- | --- | --- |
-| [Sender permission list (SPF)](/criteria/st-2027.01/email/spf/) | `RFC 7208 §3.1` | 12 | fail → C |
-| [Email signature (DKIM)](/criteria/st-2027.01/email/dkim/) | `RFC 6376` | 10 | — |
-| [DMARC policy](/criteria/st-2027.01/email/dmarc/) | `RFC 7489 §6.3 (Standards Track, RFC 9989)` | 14 | fail → B |
-| [Receiving email](/criteria/st-2027.01/email/mx/) | `RFC 5321 §5` | 4 | — |
+| [Sender permission list (SPF)](/criteria/st-202701/email/spf/) | `RFC 7208 §3.1` | 12 | fail → C |
+| [Email signature (DKIM)](/criteria/st-202701/email/dkim/) | `RFC 6376` | 10 | — |
+| [DMARC policy](/criteria/st-202701/email/dmarc/) | `RFC 7489 §6.3 (Standards Track, RFC 9989)` | 14 | fail → B |
+| [Receiving email](/criteria/st-202701/email/mx/) | `RFC 5321 §5` | 4 | — |
 
 ## Domain integrity
 
 | Check | Standard | Weight | Ceiling |
 | --- | --- | --- | --- |
-| [Domain servers](/criteria/st-2027.01/domain/ns/) | `RFC 1035 §2.2` | 8 | — |
-| [DNSSEC](/criteria/st-2027.01/domain/dnssec/) | `RFC 4033–4035` | 12 | — |
+| [Domain servers](/criteria/st-202701/domain/ns/) | `RFC 1035 §2.2` | 8 | — |
+| [DNSSEC](/criteria/st-202701/domain/dnssec/) | `RFC 4033–4035` | 12 | — |
 
 ## Transport
 
 | Check | Standard | Weight | Ceiling |
 | --- | --- | --- | --- |
-| [Website reachable over HTTPS](/criteria/st-2027.01/transport/https/) | `RFC 9110 §4.2` | 14 | fail → D |
-| [Strict-Transport-Security header](/criteria/st-2027.01/transport/hdr_sts/) | `RFC 6797` | 8 | — |
-| [Content-Security-Policy header](/criteria/st-2027.01/transport/hdr_csp/) | `W3C CSP Level 3` | 8 | — |
-| [Clickjacking protection](/criteria/st-2027.01/transport/hdr_xfo/) | `OWASP Secure Headers` | 3 | — |
-| [MIME-type sniffing protection](/criteria/st-2027.01/transport/hdr_nosniff/) | `OWASP Secure Headers` | 2 | — |
-| [Referrer-Policy header](/criteria/st-2027.01/transport/hdr_referrer/) | `W3C Referrer Policy` | 2 | — |
-| [Permissions-Policy header](/criteria/st-2027.01/transport/hdr_permissions/) | `W3C Permissions Policy` | 3 | — |
+| [Website reachable over HTTPS](/criteria/st-202701/transport/https/) | `RFC 9110 §4.2` | 14 | fail → D |
+| [Strict-Transport-Security header](/criteria/st-202701/transport/hdr_sts/) | `RFC 6797` | 8 | — |
+| [Content-Security-Policy header](/criteria/st-202701/transport/hdr_csp/) | `W3C CSP Level 3` | 8 | — |
+| [Clickjacking protection](/criteria/st-202701/transport/hdr_xfo/) | `OWASP Secure Headers` | 3 | — |
+| [MIME-type sniffing protection](/criteria/st-202701/transport/hdr_nosniff/) | `OWASP Secure Headers` | 2 | — |
+| [Referrer-Policy header](/criteria/st-202701/transport/hdr_referrer/) | `W3C Referrer Policy` | 2 | — |
+| [Permissions-Policy header](/criteria/st-202701/transport/hdr_permissions/) | `W3C Permissions Policy` | 3 | — |
 
 ## Accessibility — reported, not graded
 
