@@ -55,16 +55,20 @@ standard, and the rubric cites the standard next to the check.
 
 | Check | Standard |
 |---|---|
-| SPF | RFC 7208 |
+| SPF | RFC 7208 §3.1 |
 | DKIM | RFC 6376 |
-| DMARC | RFC 7489 |
-| DNSSEC | RFC 4033–4035 · NIST SP 800-81-2 |
-| CAA | RFC 8659 |
-| HTTPS | RFC 8446 · CA/Browser Forum Baseline Requirements |
+| DMARC | RFC 7489 §6.3 (RFC 9989) |
+| Receiving email | RFC 5321 §5 |
+| Domain servers | RFC 1035 §2.2 |
+| DNSSEC | RFC 4033–4035 |
+| HTTPS | RFC 9110 §4.2 |
 | HSTS | RFC 6797 |
-| MTA-STS | RFC 8461 |
-| TLS-RPT | RFC 8460 |
-| Security headers | OWASP Secure Headers Project · RFC 7034 · W3C CSP Level 3 |
+| CSP | W3C CSP Level 3 |
+| Clickjacking | OWASP Secure Headers |
+| MIME sniffing | OWASP Secure Headers |
+| Referrer-Policy | W3C Referrer Policy |
+| Permissions-Policy | W3C Permissions Policy |
+
 
 Four documents frame the rubric as a whole:
 
