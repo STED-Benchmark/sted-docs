@@ -6,7 +6,7 @@ description: What STED measures, how a grade is worked out, and what it does not
 STED grades how well a domain's public records are set up — the ones that decide
 whether your email can be trusted and whether your website answers securely.
 
-The current ruleset is **st-202612**, published 27 December 2026.
+The current ruleset is **st-2027.01**, published 1 January 2027.
 
 ## What it measures
 

@@ -1,9 +1,9 @@
 ---
 title: Self-assessment rubric
-description: Score your own domain against STED st-202612 — every check, its weight, and the command to verify it.
+description: Score your own domain against STED st-2027.01 — every check, its weight, and the command to verify it.
 ---
 
-STED st-202612 grades a domain out of 100 across three pillars. This page is
+STED st-2027.01 grades a domain out of 100 across three pillars. This page is
 the rubric: every check, its weight, the standard behind it, and the command
 to verify it yourself.
 

@@ -1,9 +1,9 @@
 ---
 title: Methodology
-description: How STED st-202612 is built — why weight follows dependency, and the frameworks it draws on.
+description: How STED st-2027.01 is built — why weight follows dependency, and the frameworks it draws on.
 ---
 
-STED st-202612 is a rubric, not a scanner. This page explains how it is
+STED st-2027.01 is a rubric, not a scanner. This page explains how it is
 constructed: where the weights come from, which frameworks it draws on, and
 what it deliberately does not measure.
 
@@ -44,7 +44,7 @@ is only as secure as its weakest one.
   7.2 of 12; `p=none` scores 0 on DMARC because a monitoring-only policy
   protects nobody.
 - Category ceilings stop a strong category from masking a weak one.
-- A domain scoring 100 meets STED st-202612. Below 60 is not safe to publish.
+- A domain scoring 100 meets STED st-2027.01. Below 60 is not safe to publish.
 
 The full rubric, with the command to verify each check, is on the
 [Rubric](/rubric/) page.
@@ -103,7 +103,7 @@ configuration, not behaviour.
 
 ## Versioning
 
-The version string — `st-202612` — is part of the URL and is never reused.
+The version string — `st-2027.01` — is part of the URL and is never reused.
 Superseded versions stay published at their permanent URL so that a citation
 always resolves to the rules that were in force when it was written.
 

@@ -3,7 +3,7 @@ title: Criteria
 description: Every rule, its standard, its weight, and the grade bands.
 ---
 
-The current ruleset is **st-202612**, published 27 December 2026. The
+The current ruleset is **st-2027.01**, published 1 January 2027. The
 [Self-assessment rubric](/rubric/) has the command to verify each check.
 
 ## Pillars and weights

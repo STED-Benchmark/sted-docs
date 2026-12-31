@@ -1,6 +1,6 @@
 ---
 title: Corrections
-description: How to report an error in STED st-202612, and what happens next.
+description: How to report an error in STED st-2027.01, and what happens next.
 ---
 
 STED is a published standard. If something in it is wrong — a rule that
@@ -27,7 +27,7 @@ does not follow the dependency principle — we want to know.
 
 Email **corrections@stedbenchmark.com** with:
 
-1. The version — `st-202612`
+1. The version — `st-2027.01`
 2. The check or section
 3. What it currently says, and what it should say
 4. The source that supports your correction — an RFC section, a NIST
@@ -47,4 +47,6 @@ permanent URL.
 
 | Version | Date | Change | Reported by |
 |---|---|---|---|
-| — | — | No corrections published yet. | — |
+| st-2027.01 | 2027-01-01 | Grade bands in st-2026.12 overlapped ("A 90 and above"), making A+ unreachable — corrected to ranges. | Internal review |
+| st-2027.01 | 2027-01-01 | Domain integrity weights summed to 16 against a declared 20% — rebalanced to 8 / 12. | Internal review |
+| st-2027.01 | 2027-01-01 | DMARC `p=none` was a warning in the rubric but scored 0 in the methodology — now a fail, ceiling B. | Internal review |
