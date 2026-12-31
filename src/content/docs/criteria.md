@@ -3,15 +3,16 @@ title: Criteria
 description: Every rule, its standard, its weight, and the grade bands.
 ---
 
-The current ruleset is **st-2026.12**, published 27 December 2026.
+The current ruleset is **st-202612**, published 27 December 2026. The
+[Self-assessment rubric](/rubric/) has the command to verify each check.
 
 ## Pillars and weights
 
-| Pillar | Weight |
-| --- | --- |
-| Email authenticity | 40% |
-| Domain integrity | 20% |
-| Transport | 40% |
+| Pillar | Weight | Checks |
+| --- | --- | --- |
+| Email authenticity | 40% | SPF, DKIM, DMARC, receiving email |
+| Domain integrity | 20% | Domain servers, DNSSEC |
+| Transport | 40% | HTTPS, HSTS, CSP, clickjacking, MIME sniffing, Referrer-Policy, Permissions-Policy |
 
 ## Grade bands
 
@@ -26,16 +27,18 @@ The current ruleset is **st-2026.12**, published 27 December 2026.
 
 ## How the score is worked out
 
-Each pillar starts at 100. A failing check deducts its full weight, a warning 40% of its
-weight, a check that could not run 25%. Pillars are combined by weight.
+Each pillar starts at 100. A failing check deducts its full weight; a warning
+deducts 40% of its weight; a check you could not verify deducts 25%. Pillars
+are then combined by their weight.
 
-Some checks set a ceiling on the final grade, so a good result elsewhere cannot offset them:
+Some checks set a ceiling on the final grade, so a good result elsewhere cannot
+offset them:
 
 - no SPF record, or more than one — the grade cannot exceed **C**
 - no DMARC record, or DMARC at `p=none` — the grade cannot exceed **B**
 - the website does not answer over HTTPS — the grade cannot exceed **D**
 
-## Email authenticity
+## Email authenticity — 40%
 
 | Check | Standard | Weight | Ceiling |
 | --- | --- | --- | --- |
@@ -44,14 +47,14 @@ Some checks set a ceiling on the final grade, so a good result elsewhere cannot 
 | DMARC policy | RFC 7489 §6.3 (RFC 9989) | 14 | warn → B |
 | Receiving email | RFC 5321 §5 | 4 | — |
 
-## Domain integrity
+## Domain integrity — 20%
 
 | Check | Standard | Weight | Ceiling |
 | --- | --- | --- | --- |
-| Domain servers | RFC 1035 §2.2 | 10 | — |
-| DNSSEC | RFC 4033–4035 | 6 | — |
+| Domain servers | RFC 1035 §2.2 | 8 | — |
+| DNSSEC | RFC 4033–4035 | 12 | — |
 
-## Transport
+## Transport — 40%
 
 | Check | Standard | Weight | Ceiling |
 | --- | --- | --- | --- |
@@ -65,6 +68,6 @@ Some checks set a ceiling on the final grade, so a good result elsewhere cannot 
 
 ## Accessibility — reported, not graded
 
-Eight of the 87 success criteria in WCAG 2.2 Level AA (ISO/IEC 40500:2025) can be tested
-automatically. They are reported as a separate line and carry no weight. This is not a
-conformance statement.
+Eight of the 87 success criteria in WCAG 2.2 Level AA (ISO/IEC 40500:2025) can
+be checked automatically. They are listed separately and carry no weight in the
+grade. This is not a conformance statement.

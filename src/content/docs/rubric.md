@@ -1,160 +1,187 @@
 ---
 title: Self-assessment rubric
-description: Score your own domain against STED st-202612 — weighted by dependency, with the standard behind every check.
+description: Score your own domain against STED st-202612 — every check, its weight, and the command to verify it.
 ---
 
-STED st-202612 scores a domain out of **100**. Weight follows dependency: a
-control that other controls rely on carries more, because failing it makes
-everything downstream meaningless.
+STED st-202612 grades a domain out of 100 across three pillars. This page is
+the rubric: every check, its weight, the standard behind it, and the command
+to verify it yourself.
 
-Every check includes the command to verify it yourself.
+The authoritative rule definitions are on the [Criteria](/criteria/) page.
 
-## 1. Email authenticity — 40 points
+## How scoring works
 
-### SPF — 15 points · RFC 7208
+Each pillar starts at 100. A failing check deducts its full weight; a warning
+deducts 40% of its weight; a check you could not verify deducts 25%. Pillars
+are then combined by their weight.
+
+Some checks set a ceiling on the final grade:
+
+- no SPF record, or more than one — the grade cannot exceed **C**
+- no DMARC record, or DMARC at `p=none` — the grade cannot exceed **B**
+- the website does not answer over HTTPS — the grade cannot exceed **D**
+
+## Grade bands
+
+| Grade | Score |
+| --- | --- |
+| A+ | 95 and above |
+| A | 90–94 |
+| B | 80–89 |
+| C | 70–79 |
+| D | 60–69 |
+| F | below 60 |
+
+## 1. Email authenticity — 40%
+
+### Sender permission list (SPF) — 12 · RFC 7208 §3.1
 
 ```sh
 dig +short TXT example.com | grep -i "v=spf1"
 ```
 
-**Full marks:** one record, ending `-all`, with 10 or fewer DNS lookups.
-**Partial:** `~all` → 10. **Zero:** missing, duplicated, or over the lookup limit.
+**Pass:** one record, ending `-all`, with 10 or fewer DNS lookups.
+**Warning:** `~all`, or over the lookup limit.
+**Fail:** no record, or more than one. *Ceiling: grade cannot exceed C.*
 
-*Why 15:* DMARC cannot pass without SPF or DKIM alignment. SPF is the cheaper
-of the two to get right, so it carries the heavier weight.
-
-### DKIM — 10 points · RFC 6376
+### Email signature (DKIM) — 10 · RFC 6376
 
 ```sh
 dig +short TXT <selector>._domainkey.example.com
 ```
 
-**Full marks:** a `v=DKIM1` record with a key of at least 2048 bits.
-**Partial:** 1024-bit key → 5.
+**Pass:** a `v=DKIM1` record with a key of at least 2048 bits.
+**Warning:** a 1024-bit key.
+**Fail:** no record.
 
-*Why 10:* the second alignment path for DMARC. Valuable but substitutable —
-SPF alone can satisfy alignment.
-
-### DMARC — 15 points · RFC 7489
+### DMARC policy — 14 · RFC 7489 §6.3 (RFC 9989)
 
 ```sh
 dig +short TXT _dmarc.example.com
 ```
 
-**Full marks:** `p=reject` with a `rua=` reporting address.
-**Partial:** `p=quarantine` → 8.
-**Zero:** `p=none` — monitoring only, it protects nobody.
+**Pass:** `p=reject` with a `rua=` reporting address.
+**Warning:** `p=quarantine`, or `p=none`.
+**Fail:** no DMARC record. *Ceiling: grade cannot exceed B.*
 
-*Why 15:* it is the policy that turns SPF and DKIM into an enforceable
-outcome. Without it the other two are advisory.
+### Receiving email — 4 · RFC 5321 §5
 
-## 2. Domain integrity — 20 points
+```sh
+dig +short MX example.com
+```
 
-### DNSSEC — 12 points · RFC 4033–4035, NIST SP 800-81-2
+**Pass:** one or more MX records pointing at hosts that resolve.
+**Fail:** no MX record, or a target that does not resolve.
+
+## 2. Domain integrity — 20%
+
+### Domain servers — 8 · RFC 1035 §2.2
+
+```sh
+dig +short NS example.com
+```
+
+**Pass:** at least two name servers.
+**Warning:** one name server.
+**Fail:** no NS records.
+
+### DNSSEC — 12 · RFC 4033–4035
 
 ```sh
 dig +dnssec example.com | grep -E "RRSIG|ad"
+dig +short DS example.com
 ```
 
-**Full marks:** the zone is signed and a DS record is published at the parent.
+**Pass:** the zone is signed and a DS record is published at the parent.
+**Fail:** unsigned.
 
-*Why 12:* every other check on this page is a DNS answer. DNSSEC is what stops
-those answers being forged in transit.
+## 3. Transport — 40%
 
-### CAA — 8 points · RFC 8659
-
-```sh
-dig +short CAA example.com
-```
-
-**Full marks:** at least one CAA record restricting which CAs may issue.
-
-*Why 8:* limits which certificate authorities may issue for your domain.
-Important, but it only matters if a CA is already misbehaving.
-
-## 3. Transport — 40 points
-
-### HTTPS — 15 points · RFC 8446, CA/Browser Forum Baseline Requirements
+### Website reachable over HTTPS — 14 · RFC 9110 §4.2
 
 ```sh
 curl -sI https://example.com | head -1
 ```
 
-**Full marks:** a valid certificate and HTTPS serving. **Zero:** no HTTPS.
+**Pass:** a valid certificate and HTTPS serving.
+**Fail:** no HTTPS. *Ceiling: grade cannot exceed D.*
 
-*Why 15:* the precondition for HSTS and MTA-STS, and the only check a visitor
-can see for themselves.
-
-### HSTS — 10 points · RFC 6797
+### Strict-Transport-Security — 8 · RFC 6797
 
 ```sh
 curl -sI https://example.com | grep -i strict-transport-security
 ```
 
-**Full marks:** `max-age=31536000` or greater, with `includeSubDomains`.
+**Pass:** `max-age=31536000` or greater, with `includeSubDomains`.
+**Warning:** present but below that.
+**Fail:** no header.
 
-*Why 10:* converts HTTPS from a default into a requirement. Useless without
-HTTPS, which is why it sits below it.
-
-### MTA-STS — 6 points · RFC 8461
-
-```sh
-dig +short TXT _mta-sts.example.com
-curl -s https://mta-sts.example.com/.well-known/mta-sts.txt
-```
-
-**Full marks:** a `v=STSv1` TXT record and a policy served with `mode: enforce`.
-
-*Why 6:* protects mail delivery in transit. Depends on HTTPS being in place.
-
-### TLS-RPT — 4 points · RFC 8460
+### Content-Security-Policy — 8 · W3C CSP Level 3
 
 ```sh
-dig +short TXT _smtp._tls.example.com
+curl -sI https://example.com | grep -i content-security-policy
 ```
 
-**Full marks:** a `v=TLSRPTv1` record with a `rua=` address.
+**Pass:** a Content-Security-Policy header is present.
+**Fail:** no header.
 
-*Why 4:* reporting only — it tells you about failures, it does not prevent them.
-
-### Security headers — 5 points · OWASP Secure Headers Project
+### Clickjacking protection — 3 · OWASP Secure Headers
 
 ```sh
-curl -sI https://example.com | grep -iE "x-content-type-options|x-frame-options|referrer-policy"
+curl -sI https://example.com | grep -iE "x-frame-options|content-security-policy"
 ```
 
-**Full marks:** `X-Content-Type-Options: nosniff` plus either `X-Frame-Options`
-or a CSP `frame-ancestors` directive.
+**Pass:** `X-Frame-Options: DENY` or `SAMEORIGIN`, or a CSP `frame-ancestors`
+directive.
+**Fail:** neither.
 
-*Why 5:* hardening. Real value, but it mitigates rather than prevents.
+### MIME-type sniffing protection — 2 · OWASP Secure Headers
 
----
+```sh
+curl -sI https://example.com | grep -i x-content-type-options
+```
 
-## Scoring
+**Pass:** `X-Content-Type-Options: nosniff`.
+**Fail:** no header.
 
-| Category | Ceiling |
-|---|---|
-| Email authenticity | 40 |
-| Domain integrity | 20 |
-| Transport | 40 |
-| **Total** | **100** |
+### Referrer-Policy — 2 · W3C Referrer Policy
 
-A domain scoring 100 meets STED st-202612. Below 60 is not safe to publish.
+```sh
+curl -sI https://example.com | grep -i referrer-policy
+```
+
+**Pass:** a Referrer-Policy header is set.
+**Fail:** no header.
+
+### Permissions-Policy — 3 · W3C Permissions Policy
+
+```sh
+curl -sI https://example.com | grep -i permissions-policy
+```
+
+**Pass:** a Permissions-Policy header is set.
+**Fail:** no header.
+
+## Accessibility — reported, not graded
+
+Eight of the 87 success criteria in WCAG 2.2 Level AA (ISO/IEC 40500:2025) can
+be checked automatically. They are listed separately and carry no weight in the
+grade. This is not a conformance statement.
 
 ## Standards referenced
 
 | Check | Standard |
-|---|---|
-| SPF | RFC 7208 |
+| --- | --- |
+| SPF | RFC 7208 §3.1 |
 | DKIM | RFC 6376 |
-| DMARC | RFC 7489 |
-| DNSSEC | RFC 4033–4035 · NIST SP 800-81-2 |
-| CAA | RFC 8659 |
-| HTTPS | RFC 8446 · CA/Browser Forum Baseline Requirements |
+| DMARC | RFC 7489 §6.3 (RFC 9989) |
+| Receiving email | RFC 5321 §5 |
+| Domain servers | RFC 1035 §2.2 |
+| DNSSEC | RFC 4033–4035 |
+| HTTPS | RFC 9110 §4.2 |
 | HSTS | RFC 6797 |
-| MTA-STS | RFC 8461 |
-| TLS-RPT | RFC 8460 |
-| Security headers | OWASP Secure Headers Project · RFC 7034 · W3C CSP Level 3 |
-
-See [Methodology](/methodology/) for why weight follows dependency, and
-[Criteria](/criteria/) for the full rule definitions.
+| CSP | W3C CSP Level 3 |
+| Clickjacking | OWASP Secure Headers |
+| MIME sniffing | OWASP Secure Headers |
+| Referrer-Policy | W3C Referrer Policy |
+| Permissions-Policy | W3C Permissions Policy |

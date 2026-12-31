@@ -1,12 +1,50 @@
 ---
 title: Corrections
-description: Things this tool got wrong, and what changed.
+description: How to report an error in STED st-202612, and what happens next.
 ---
 
-A benchmark is only worth citing if it says when it was wrong. Corrections are listed here
-with the date, what was wrong, and what changed.
+STED is a published standard. If something in it is wrong — a rule that
+contradicts the standard it cites, a command that does not work, a weight that
+does not follow the dependency principle — we want to know.
 
-## None yet — 27 December 2026
+## What counts as a correction
 
-This is the first published ruleset. If you believe a result is wrong, say so: it will be
-checked against the DNS records and the rule, and the outcome recorded here either way.
+- A rule that misstates its cited RFC or framework
+- A verification command that returns the wrong result
+- A weight that contradicts the dependency principle in the [Methodology](/methodology/)
+- A broken link, or a typo that changes meaning
+
+## What does not
+
+- **Disagreement with a weight or a threshold.** That is a change, not a
+  correction. Raise it on the [Changelog](/changelog/) so it can be considered
+  for the next version.
+- **A domain that scores differently than you expected.** Run the command on
+  the [Rubric](/rubric/) first — the rubric is the source of truth for how a
+  check is evaluated.
+
+## How to report
+
+Email **corrections@stedbenchmark.com** with:
+
+1. The version — `st-202612`
+2. The check or section
+3. What it currently says, and what it should say
+4. The source that supports your correction — an RFC section, a NIST
+   publication, or a reproducible command output
+
+## What happens next
+
+Every report is acknowledged within **5 business days**. If the correction is
+accepted, it is published in the next version and recorded in the
+[Changelog](/changelog/) with credit to the reporter unless you ask otherwise.
+
+Corrections are never applied silently. A version that has been cited is not
+edited in place — a new version is issued and the old one stays at its
+permanent URL.
+
+## Published corrections
+
+| Version | Date | Change | Reported by |
+|---|---|---|---|
+| — | — | No corrections published yet. | — |
