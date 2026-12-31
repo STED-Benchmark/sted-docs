@@ -1,0 +1,47 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const year = new Date().getFullYear();
+---
+
+<Default {...Astro.props} />
+
+<footer class="sted-footer">
+  <p>
+    © {year} STED Benchmark · published under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+  </p>
+  <nav aria-label="Site links">
+    <a href="https://github.com/STED-Benchmark/sted-docs">Source on GitHub</a>
+    <a href="/corrections/">Report a correction</a>
+    <a href="mailto:corrections@stedbenchmark.com">corrections@stedbenchmark.com</a>
+  </nav>
+</footer>
+
+<style>
+  .sted-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+  .sted-footer p {
+    margin: 0;
+  }
+  .sted-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .sted-footer a {
+    color: var(--sl-color-gray-2);
+  }
+  .sted-footer a:hover {
+    color: var(--sl-color-text-accent);
+  }
+</style>

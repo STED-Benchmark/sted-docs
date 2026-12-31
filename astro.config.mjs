@@ -9,6 +9,16 @@ export default defineConfig({
   integrations: [starlight({
     title: 'STED',
     plugins: [starlightThemeNord()],
+    social: [
+    {
+      icon: 'github',
+      label: 'GitHub',
+      href: 'https://github.com/STED-Benchmark/sted-docs',
+    },
+  ],
+  components: {
+    Footer: './src/components/Footer.astro',
+  },
     sidebar: [
 { label: "Overview", slug: "overview" },
 { label: "Criteria", slug: "criteria" },
