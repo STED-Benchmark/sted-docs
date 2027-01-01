@@ -124,22 +124,18 @@ configuration.
 | Hostname | DNS | Target |
 | --- | --- | --- |
 | `docs.stedbenchmark.com` | CNAME (proxied) | `sted-docs.pages.dev` |
-| `stedbenchmark.com` | CNAME (proxied) | `sted-docs.pages.dev` |
 
 ### Sitemaps
 
-`astro.config.mjs` sets `site: 'https://stedbenchmark.com'` and includes
+`astro.config.mjs` sets `site: 'https://docs.stedbenchmark.com'` and includes
 `@astrojs/sitemap`, which writes `sitemap-index.xml` and `sitemap-0.xml` into
 `dist/` on every build. Every built page is listed automatically — do not edit
 sitemaps by hand.
 
-Because `site` is the apex domain, the URLs inside the sitemap are
-`https://stedbenchmark.com/...`. Submit the apex copy:
+Because `site` is `https://docs.stedbenchmark.com`, the URLs inside the sitemap
+use that hostname. Submit it:
 
-- **Submit:** https://stedbenchmark.com/sitemap-index.xml
-- `docs.stedbenchmark.com/sitemap-index.xml` is the same file served on the
-  docs hostname; its URLs still point at the apex, so it does not need its own
-  submission.
+- **Submit:** https://docs.stedbenchmark.com/sitemap-index.xml
 
 There is no `sitemap.xml` in this repo — the old 4-URL
 `stedbenchmark.com/sitemap.xml` entry in Search Console is stale and can be
@@ -233,7 +229,7 @@ page edits — run the script only when the rules themselves change.
   `src/content/docs/`: [CC BY 4.0](LICENSE-CONTENT)
 
 If you quote or reproduce the criteria, credit STED Benchmark and link to
-https://stedbenchmark.com.
+https://docs.stedbenchmark.com.
 
 
 ## Contact

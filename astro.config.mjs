@@ -5,7 +5,7 @@ import starlightThemeNord from 'starlight-theme-nord';
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: 'https://stedbenchmark.com',
+  site: 'https://docs.stedbenchmark.com',
   integrations: [starlight({
     title: 'STED',
     plugins: [starlightThemeNord()],
