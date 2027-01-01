@@ -9,6 +9,7 @@ export default defineConfig({
   integrations: [starlight({
     title: 'STED',
     plugins: [starlightThemeNord()],
+    routeMiddleware: './src/routeData.ts',
     social: [
     {
       icon: 'github',
