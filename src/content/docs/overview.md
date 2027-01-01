@@ -60,6 +60,7 @@ a conformance statement.
 
 ## Where the rules live
 
+The principles and two worked examples are on [How we grade](/how-we-grade/).
 Every check, its standard and its weight is published in [Criteria](/criteria/),
 the reasoning behind the weights and the limits of the method are in
 [Methodology](/methodology/), and the command to verify each check is in the

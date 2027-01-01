@@ -22,6 +22,7 @@ export default defineConfig({
   },
     sidebar: [
 { label: "Overview", slug: "overview" },
+{ label: "How we grade", slug: "how-we-grade" },
 { label: "Criteria", slug: "criteria" },
 { label: "st-2027.01", items: [{ autogenerate: { directory: "criteria/st-2027.01" } }] },
 { label: "st-2026.12", items: [{ autogenerate: { directory: "criteria/st-2026.12" } }] },

@@ -23,6 +23,7 @@ Each finding carries the DNS query it came from and the standard it was judged a
 ## Where to start
 
 - **[Overview](/overview/)** — what a grade means, and what it does not.
+- **[How we grade](/how-we-grade/)** — the principles, and worked examples you can reproduce.
 - **[Criteria](/criteria/)** — every rule, its standard, its weight, and the ceilings.
 - **[Methodology](/methodology/)** — what is measured, how, and what is left out.
 - **[Changelog](/changelog/)** — what changed between versions.
