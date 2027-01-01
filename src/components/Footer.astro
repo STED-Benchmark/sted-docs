@@ -2,13 +2,14 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 
 const year = new Date().getFullYear();
+const copyright = year > 2026 ? `2026–${year}` : '2026';
 ---
 
 <Default {...Astro.props} />
 
 <footer class="sted-footer">
   <p>
-    © {year} STED Benchmark · published under{' '}
+    © {copyright} STED Benchmark · published under{' '}
     <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <nav aria-label="Site links">
