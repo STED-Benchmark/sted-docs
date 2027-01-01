@@ -13,7 +13,7 @@ sidebar:
 
 ## How it is tested
 
-MX records on <domain>
+MX records on <domain>. A null MX (0 ., RFC 7505) counts as a record.
 
 ## What passes
 

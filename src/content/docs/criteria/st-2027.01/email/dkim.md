@@ -17,15 +17,15 @@ TXT record at <selector>._domainkey.<domain> for the six common selectors key1, 
 
 ## What passes
 
-at least one selector publishes a key
+at least one selector publishes a key with a non-empty p= value
 
-## What is a warning
+## What is unverified
 
-no key on any of the six common selectors
+no key on any of the six common selectors. RFC 6376 has no way to list a domain's selectors, so a missing key cannot be proven missing. Loses 25% of the weight.
 
 ## What fails
 
-never — key location is chosen by the provider
+never
 
 ## What the report tells you to change
 

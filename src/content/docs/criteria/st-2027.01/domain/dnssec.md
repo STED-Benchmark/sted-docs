@@ -13,7 +13,7 @@ sidebar:
 
 ## How it is tested
 
-DS record on <domain>
+DS record on <domain>. The delegation is checked; the chain is not validated. Scan the registered domain, because DS records exist only at the zone apex.
 
 ## What passes
 

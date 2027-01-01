@@ -20,9 +20,7 @@ Three pillars, weighted by dependency:
 
 ## What a grade means
 
-Each pillar starts at 100. A failing check deducts its full weight, a warning
-deducts 40% of its weight, and a check that could not be verified deducts 25%.
-The pillars are then combined by their weight into a score out of 100.
+Every check is worth a fixed number of points, and the points total 100. A passing check keeps all its points, a warning loses 40% of them, a check that could not be verified loses 25%, and a failing check loses all of them. The score is 100 minus the points lost, rounded to the nearest whole number (halves round up). The pillar percentages are the sum of the check points inside each pillar.
 
 | Grade | Score |
 | --- | --- |
@@ -50,13 +48,11 @@ penetration test, and not a guarantee. A domain can score 100 and still be
 compromised.
 
 STED does not measure reputation or blocklist status, the content of the mail you
-send, application-layer vulnerabilities, Certificate Transparency monitoring, or
+send, application-layer vulnerabilities, Certificate Transparency and CAA, or
 registrar and registration security. The rubric measures configuration, not
 behaviour.
 
-Accessibility is reported separately and carries no weight: eight of the 87 WCAG
-2.2 Level AA success criteria can be checked automatically, and the result is not
-a conformance statement.
+Accessibility is not yet tested by the scanner. When it is, it will be reported separately and carry no weight.
 
 ## Where the rules live
 

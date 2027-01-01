@@ -10,16 +10,21 @@ what it deliberately does not measure.
 ## The dependency principle
 
 Weight follows dependency. If a control is a prerequisite for another, it
-carries more — because failing it makes everything downstream meaningless.
+carries more, or it sets a ceiling on the grade, because failing it makes
+everything downstream less meaningful.
 
 Three examples:
 
 - **HTTPS before HSTS.** HSTS tells browsers to refuse plaintext. Without HTTPS
-  there is nothing to refuse to.
-- **SPF and DKIM before DMARC.** DMARC is a policy about what receivers do when
-  alignment fails. Without SPF or DKIM there is no alignment to evaluate.
-- **DNSSEC underneath everything.** Every other check on the rubric is a DNS
-  answer. DNSSEC is what stops those answers being forged in transit.
+  there is nothing to refuse to. HTTPS weighs more than HSTS, and a site with no
+  HTTPS cannot grade above D.
+- **SPF and DKIM underneath DMARC.** DMARC is a policy about what receivers do
+  when SPF or DKIM alignment fails (RFC 7489). DMARC carries the highest single
+  weight in the email pillar because it is the enforcement step, and a missing
+  SPF record or missing DMARC record each cap the grade.
+- **DNSSEC protects the DNS answers.** Every other DNS-based check on the rubric
+  is a DNS answer, and DNSSEC is what stops those answers being forged in
+  transit.
 
 This is why the weights are not equal. A domain with a perfect DMARC record and
 no HTTPS has not secured anything.
@@ -33,18 +38,24 @@ no HTTPS has not secured anything.
 | Transport | 40 | HTTPS, HSTS, CSP, clickjacking, MIME sniffing, Referrer-Policy, Permissions-Policy |
 
 
-Each category has a ceiling. A perfect email score cannot make up for a missing
-transport policy — the categories measure different failure modes, and a domain
-is only as secure as its weakest one.
+No category can mask another. The three grade ceilings (no SPF caps at C, no
+DMARC enforcement caps at B, no HTTPS caps at D) stop a strong result elsewhere
+from offsetting a missing foundation.
 
 ## How scoring works
 
-- Every check is worth a fixed number of points, summing to 100.
+- Every check is worth a fixed number of points, summing to 100. The score is
+  100 minus the points lost, rounded to the nearest whole number (halves round
+  up).
 - Partial credit is defined per check. `~all` is a warning on SPF, so it scores
   7.2 of 12; `p=none` scores 0 on DMARC because a monitoring-only policy
   protects nobody.
-- Category ceilings stop a strong category from masking a weak one.
-- A domain scoring 100 meets STED st-2027.01. Below 60 is not safe to publish.
+- A check that could not be verified loses 25% of its points. A DNS outage is
+  reported as unverified, never as a missing record.
+- DKIM selectors cannot be listed (RFC 6376), so a key that is not found on the
+  six common selectors is unverified, not failed.
+- The three grade ceilings stop a strong result elsewhere masking a weak one.
+- A domain scoring 100 meets STED st-2027.01. A grade below 60 is an F.
 
 The full rubric, with the command to verify each check, is on the
 [Rubric](/rubric/) page.
@@ -77,7 +88,7 @@ Four documents frame the rubric as a whole:
   authenticity category: SPF, DKIM and DMARC treated as one system rather than
   three separate records.
 - **CA/Browser Forum Baseline Requirements.** The certificate issuance rules
-  behind HTTPS and CAA — what a CA must verify before issuing.
+  behind HTTPS — what a CA must verify before issuing.
 - **NIST SP 800-81-2 — Secure DNS Deployment Guide.** The guidance behind the
   DNSSEC check.
 - **Google's Email Sender Guidelines.** The practical reason SPF, DKIM and
@@ -93,8 +104,9 @@ A benchmark is defined as much by what it excludes as by what it includes.
 - **Mail content and phishing.** STED grades the domain, not the messages sent
   from it.
 - **Application-layer vulnerabilities.** No scanning of the site itself.
-- **Certificate Transparency monitoring.** Whether a certificate was issued for
-  your domain is a separate concern from whether you restricted issuance.
+- **Certificate Transparency and CAA.** Whether a certificate was issued for
+  your domain, and whether you restricted which authorities may issue one, are
+  separate concerns and are not graded.
 - **Registrar and registration security.** Registrar lock, WHOIS accuracy and
   transfer protection are out of scope.
 

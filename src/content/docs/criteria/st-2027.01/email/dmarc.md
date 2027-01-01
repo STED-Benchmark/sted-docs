@@ -17,15 +17,15 @@ TXT record at _dmarc.<domain> starting v=DMARC1
 
 ## What passes
 
-policy is p=reject
+policy is p=reject and pct is absent or 100
 
 ## What is a warning
 
-policy is p=quarantine
+policy is p=quarantine, or p=reject with pct below 100
 
 ## What fails
 
-no record, or policy is p=none
+no record, more than one record (receivers ignore them all, RFC 7489 §6.6.3), or policy is p=none
 
 ## Limits the grade
 

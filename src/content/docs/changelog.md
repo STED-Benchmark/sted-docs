@@ -22,6 +22,23 @@ written.
 - **DMARC ceiling now applies on fail.** The criteria table read `warn → B`;
   it now reads `fail → B`, matching the ceiling text that names `p=none`.
 
+- **Scoring model stated once.** Check weights are fixed points totalling 100
+  and the score is 100 minus the points lost. The pillar percentages are the sum
+  of the points inside each pillar. Earlier pages also described each pillar
+  starting at 100, which is a different calculation.
+- **DKIM not found is now unverified.** RFC 6376 has no way to list selectors, so
+  a missing key on the six common selectors loses 25% of the weight instead of
+  40%. The six selectors are now listed.
+- **DMARC.** More than one record now fails (RFC 7489 §6.6.3). `p=reject` with
+  `pct` below 100 is a warning.
+- **SPF.** DNS lookups are counted across `include:` chains.
+- **Failed DNS lookups are unverified, not missing.**
+- **Accessibility reporting** is marked as planned; the scanner does not test it
+  yet.
+- **Methodology.** Removed the reference to category ceilings and to CAA, which
+  the ruleset does not include, and reworded the dependency examples to match the
+  weights.
+
 ### Fixed
 
 - **Grade bands were overlapping.** "A 90 and above" also matched 95+, so A+

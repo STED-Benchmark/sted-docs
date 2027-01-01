@@ -27,9 +27,7 @@ The current ruleset is **st-2027.01**, published 1 January 2027. The
 
 ## How the score is worked out
 
-Each pillar starts at 100. A failing check deducts its full weight; a warning
-deducts 40% of its weight; a check you could not verify deducts 25%. Pillars
-are then combined by their weight.
+Every check is worth a fixed number of points, and the points total 100. A passing check keeps all its points, a warning loses 40% of them, a check that could not be verified loses 25%, and a failing check loses all of them. The score is 100 minus the points lost, rounded to the nearest whole number (halves round up). The pillar percentages are the sum of the check points inside each pillar.
 
 Some checks set a ceiling on the final grade, so a good result elsewhere cannot
 offset them:
@@ -66,8 +64,6 @@ offset them:
 | Referrer-Policy | W3C Referrer Policy | 2 | — |
 | Permissions-Policy | W3C Permissions Policy | 3 | — |
 
-## Accessibility — reported, not graded
+## Accessibility — planned, not graded
 
-Eight of the 87 success criteria in WCAG 2.2 Level AA (ISO/IEC 40500:2025) can
-be checked automatically. They are listed separately and carry no weight in the
-grade. This is not a conformance statement.
+The scanner does not yet test accessibility. When it does, the 8 of 87 WCAG 2.2 Level AA success criteria (ISO/IEC 40500:2025) that can be checked automatically will be reported separately, carry no weight and never affect the grade. This is not a conformance statement.

@@ -17,11 +17,11 @@ TXT record on <domain> starting v=spf1
 
 ## What passes
 
-exactly one record, ends in -all
+exactly one record, ends in -all, and needs no more than 10 DNS lookups
 
 ## What is a warning
 
-ends in ~all, +all or ?all, is a redirect, or exceeds the lookup limit
+ends in ~all, +all or ?all, has no all mechanism, is a redirect, or needs more than 10 DNS lookups counted across include chains (RFC 7208 §4.6.4)
 
 ## What fails
 

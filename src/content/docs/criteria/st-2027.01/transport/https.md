@@ -13,7 +13,7 @@ sidebar:
 
 ## How it is tested
 
-one HTTPS GET to https://<domain>/
+one HTTPS GET to https://<domain>/ with redirects followed. The final response is used for this check and every header check, so a redirect to www means the www headers are graded.
 
 ## What passes
 
@@ -21,11 +21,11 @@ HTTP 200–399
 
 ## What is a warning
 
-HTTP 400–499
+HTTP 400–499, including a 403 from a site that blocks automated clients
 
 ## What fails
 
-no answer, or HTTP 5xx
+no answer (including an invalid certificate), or HTTP 5xx
 
 ## Limits the grade
 

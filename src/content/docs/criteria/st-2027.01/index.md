@@ -28,7 +28,7 @@ Published **2027-01-01**. This version is fixed; a change creates a new one.
 
 ## How the score is worked out
 
-Each pillar starts at 100. A failing check deducts its full weight, a warning 40% of its weight, a check that could not be verified 25%. Pillars are combined by weight. A check with a ceiling sets a limit on the final grade, named next to it below.
+Every check is worth a fixed number of points, and the points total 100. A passing check keeps all its points, a warning loses 40% of them, a check that could not be verified loses 25%, and a failing check loses all of them. The score is 100 minus the points lost, rounded to the nearest whole number (halves round up). The pillar percentages are the sum of the check points inside each pillar. A check with a ceiling sets a limit on the final grade, named next to it below.
 
 ## Email authenticity
 
@@ -58,6 +58,6 @@ Each pillar starts at 100. A failing check deducts its full weight, a warning 40
 | [Referrer-Policy header](/criteria/st-202701/transport/hdr_referrer/) | `W3C Referrer Policy` | 2 | — |
 | [Permissions-Policy header](/criteria/st-202701/transport/hdr_permissions/) | `W3C Permissions Policy` | 3 | — |
 
-## Accessibility — reported, not graded
+## Accessibility — planned, not graded
 
-8 of 87 success criteria in WCAG 2.2 Level AA (ISO/IEC 40500:2025) are tested automatically. They are reported as a separate line, carry no weight, and never affect the grade. This is not a conformance statement.
+The scanner does not yet test accessibility. When it does, the 8 of 87 WCAG 2.2 Level AA success criteria (ISO/IEC 40500:2025) that can be checked automatically will be reported separately, carry no weight and never affect the grade. This is not a conformance statement.

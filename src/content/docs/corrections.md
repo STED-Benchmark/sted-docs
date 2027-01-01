@@ -49,4 +49,6 @@ permanent URL.
 |---|---|---|---|
 | st-2027.01 | 2027-01-01 | Grade bands in st-2026.12 overlapped ("A 90 and above"), making A+ unreachable — corrected to ranges. | Internal review |
 | st-2027.01 | 2027-01-01 | Domain integrity weights summed to 16 against a declared 20% — rebalanced to 8 / 12. | Internal review |
+| st-2027.01 | 2027-01-01 | Scoring was described two ways (pillars starting at 100, and fixed points totalling 100). The scanner used the first, so a missing SPF cost 4.8 points instead of 12. The scanner now follows the published fixed-points model. | Internal review |
+| st-2027.01 | 2027-01-01 | Methodology described category ceilings and CAA that the ruleset does not contain; accessibility reporting was described as live. Corrected. | Internal review |
 | st-2027.01 | 2027-01-01 | DMARC `p=none` was a warning in the rubric but scored 0 in the methodology — now a fail, ceiling B. | Internal review |

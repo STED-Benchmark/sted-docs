@@ -36,8 +36,10 @@ worked examples. Every number comes from the [Rubric](/rubric/) and the
 
 1. Each check has a fixed number of points. Together they total 100.
 2. A passing check keeps all its points. A warning loses 40% of them. A check
-   that could not be verified loses 25%. A failing check loses all of them.
-3. Subtract the losses from 100. That is the score.
+   that could not be verified loses 25%. Examples are a DNS outage, or a DKIM
+   key not found on the six common selectors. A failing check loses all of them.
+3. Subtract the losses from 100 and round to the nearest whole number, halves
+   up. That is the score.
 4. Look the score up in the grade bands: A+ 95 and above, A 90–94, B 80–89,
    C 70–79, D 60–69, F below 60.
 5. Apply the ceilings. No SPF record, or more than one, caps the grade at **C**.
