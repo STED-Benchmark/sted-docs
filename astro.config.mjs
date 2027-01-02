@@ -8,6 +8,7 @@ export default defineConfig({
   site: 'https://docs.stedbenchmark.com',
   integrations: [starlight({
     title: 'STED',
+    head: [{ tag: 'script', attrs: { src: '/external-links.js', defer: true } }],
     plugins: [starlightThemeNord()],
     routeMiddleware: './src/routeData.ts',
     social: [
