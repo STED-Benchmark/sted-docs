@@ -8,7 +8,15 @@ export default defineConfig({
   site: 'https://docs.stedbenchmark.com',
   integrations: [starlight({
     title: 'STED',
-    head: [{ tag: 'script', attrs: { src: '/external-links.js', defer: true } }],
+    head: [
+      { tag: 'script', attrs: { src: '/external-links.js', defer: true } },
+      { tag: 'meta', attrs: { property: 'og:site_name', content: 'STED Benchmark' } },
+      { tag: 'meta', attrs: { property: 'og:image', content: 'https://docs.stedbenchmark.com/og-image.png' } },
+      { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+      { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+      { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+      { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://docs.stedbenchmark.com/og-image.png' } },
+    ],
     plugins: [starlightThemeNord()],
     customCss: ['./src/styles/theme.css'],
     routeMiddleware: './src/routeData.ts',
