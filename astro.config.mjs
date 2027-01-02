@@ -10,6 +10,8 @@ export default defineConfig({
     title: 'STED',
     head: [
       { tag: 'script', attrs: { src: '/external-links.js', defer: true } },
+      { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon-48.png' } },
+      { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
       { tag: 'meta', attrs: { property: 'og:site_name', content: 'STED Benchmark' } },
       { tag: 'meta', attrs: { property: 'og:image', content: 'https://docs.stedbenchmark.com/og-image.png' } },
       { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
