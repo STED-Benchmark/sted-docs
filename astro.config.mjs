@@ -10,6 +10,7 @@ export default defineConfig({
     title: 'STED',
     head: [{ tag: 'script', attrs: { src: '/external-links.js', defer: true } }],
     plugins: [starlightThemeNord()],
+    customCss: ['./src/styles/theme.css'],
     routeMiddleware: './src/routeData.ts',
     social: [
     {

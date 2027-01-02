@@ -1,0 +1,18 @@
+/* Nord, tuned for contrast: deeper surfaces and a stronger blue accent (dark mode). */
+:root[data-theme='dark'] {
+  --sl-color-bg: #21262f;
+  --sl-color-bg-nav: #1b1f27;
+  --sl-color-bg-sidebar: #1b1f27;
+  --sl-color-bg-inline-code: #2a303c;
+  --sl-color-hairline: #3b4252;
+  --sl-color-hairline-light: #323846;
+  --sl-color-hairline-shade: #2a303c;
+  --sl-color-accent-low: #26364d;
+  --sl-color-accent: #5e81ac;
+  --sl-color-accent-high: #a9c1e0;
+  --sl-color-text-accent: #88c0d0;
+  --sl-color-white: #ffffff;
+}
+:root[data-theme='dark'] .sl-markdown-content :is(h1, h2, h3, h4) {
+  letter-spacing: -0.015em;
+}
