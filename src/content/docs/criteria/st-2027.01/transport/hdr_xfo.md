@@ -9,7 +9,7 @@ sidebar:
 
 ## Standard
 
-`OWASP Secure Headers`
+`OWASP Secure Headers` — [read the reference](https://owasp.org/www-project-secure-headers/)
 
 ## How it is tested
 

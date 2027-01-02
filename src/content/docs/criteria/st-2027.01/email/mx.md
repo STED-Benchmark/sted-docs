@@ -9,7 +9,7 @@ sidebar:
 
 ## Standard
 
-`RFC 5321 §5`
+`RFC 5321 §5` — [read the standard](https://www.rfc-editor.org/rfc/rfc5321)
 
 ## How it is tested
 

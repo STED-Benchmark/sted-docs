@@ -9,7 +9,7 @@ sidebar:
 
 ## Standard
 
-`W3C CSP Level 3`
+`W3C CSP Level 3` — [read the standard](https://www.w3.org/TR/CSP3/)
 
 ## How it is tested
 

@@ -9,7 +9,7 @@ sidebar:
 
 ## Standard
 
-`RFC 7208 §3.1`
+`RFC 7208 §3.1` — [read the standard](https://www.rfc-editor.org/rfc/rfc7208)
 
 ## How it is tested
 

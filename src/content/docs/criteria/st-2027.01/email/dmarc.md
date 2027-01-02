@@ -9,7 +9,7 @@ sidebar:
 
 ## Standard
 
-`RFC 7489 §6.3 (Standards Track, RFC 9989)`
+`RFC 7489 §6.3 (Standards Track, RFC 9989)` — [RFC 7489](https://www.rfc-editor.org/rfc/rfc7489), [RFC 9989](https://www.rfc-editor.org/rfc/rfc9989)
 
 ## How it is tested
 

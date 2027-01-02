@@ -9,7 +9,7 @@ sidebar:
 
 ## Standard
 
-`W3C Referrer Policy`
+`W3C Referrer Policy` — [read the standard](https://www.w3.org/TR/referrer-policy/)
 
 ## How it is tested
 

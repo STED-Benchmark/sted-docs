@@ -9,7 +9,7 @@ sidebar:
 
 ## Standard
 
-`W3C Permissions Policy`
+`W3C Permissions Policy` — [read the standard](https://www.w3.org/TR/permissions-policy/)
 
 ## How it is tested
 

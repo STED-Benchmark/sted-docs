@@ -9,7 +9,7 @@ sidebar:
 
 ## Standard
 
-`RFC 4033–4035`
+`RFC 4033–4035` — [RFC 4033](https://www.rfc-editor.org/rfc/rfc4033), [RFC 4034](https://www.rfc-editor.org/rfc/rfc4034), [RFC 4035](https://www.rfc-editor.org/rfc/rfc4035)
 
 ## How it is tested
 

@@ -9,7 +9,7 @@ sidebar:
 
 ## Standard
 
-`RFC 6797`
+`RFC 6797` — [read the standard](https://www.rfc-editor.org/rfc/rfc6797)
 
 ## How it is tested
 

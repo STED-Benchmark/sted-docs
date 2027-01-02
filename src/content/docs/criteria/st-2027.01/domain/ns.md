@@ -9,7 +9,7 @@ sidebar:
 
 ## Standard
 
-`RFC 1035 §2.2`
+`RFC 1035 §2.2` — [read the standard](https://www.rfc-editor.org/rfc/rfc1035)
 
 ## How it is tested
 

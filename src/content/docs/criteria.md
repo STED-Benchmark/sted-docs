@@ -36,6 +36,8 @@ offset them:
 - no DMARC record, or DMARC at `p=none` — the grade cannot exceed **B**
 - the website does not answer over HTTPS — the grade cannot exceed **D**
 
+Each standard links to its source document. All of them are also listed on the [References](/references/) page.
+
 ## Email authenticity — 40%
 
 | Check | Standard | Weight | Ceiling |
